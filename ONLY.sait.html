@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONLY - Эксклюзивная мебель</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #c19a6b;
+            --accent-color: #8b4513;
+            --light-color: #f8f8f8;
+            --dark-color: #333;
+            --gray-color: #e0e0e0;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+        }
+        
+        .logo span {
+            color: white;
+        }
+        
+        .tagline {
+            font-size: 14px;
+            letter-spacing: 1px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+        
+        .auth-buttons button {
+            margin-left: 15px;
+            padding: 10px 25px;
+            border: 2px solid var(--secondary-color);
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            border-radius: 3px;
+        }
+        
+        .auth-buttons button:hover {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .hero-content p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ddd;
+        }
+        
+        /* Main Container */
+        .container {
+            display: flex;
+            padding: 40px;
+            gap: 40px;
+        }
+        
+        /* Catalog */
+        .catalog {
+            flex: 3;
+        }
+        
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--secondary-color);
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .furniture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .furniture-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .furniture-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .furniture-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 1px solid var(--gray-color);
+        }
+        
+        .furniture-info {
+            padding: 20px;
+        }
+        
+        .furniture-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .category {
+            display: inline-block;
+            background: var(--gray-color);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .add-to-cart:hover {
+            background: var(--secondary-color);
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            flex: 1;
+        }
+        
+        /* Auth Section */
+        .auth-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .auth-section.hidden {
+            display: none;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--gray-color);
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+        
+        .auth-buttons-container {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .auth-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .login-btn {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .register-btn {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+        }
+        
+        .auth-btn:hover {
+            opacity: 0.9;
+        }
+        
+        .switch-auth {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+        
+        .switch-auth span {
+            color: var(--secondary-color);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        
+        /* User Info */
+        .user-info {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .user-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gray-color);
+        }
+        
+        .user-details p {
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .user-details strong {
+            color: var(--primary-color);
+        }
+        
+        .logout-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* Cart */
+        .cart {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .cart-items {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--gray-color);
+            align-items: center;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 15px;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            margin-top: 5px;
+        }
+        
+        .quantity-btn {
+            width: 25px;
+            height: 25px;
+            background: var(--gray-color);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .quantity {
+            margin: 0 10px;
+        }
+        
+        .remove-item {
+            background: transparent;
+            border: none;
+            color: #ff4444;
+            cursor: pointer;
+            font-size: 20px;
+            margin-left: 10px;
+        }
+        
+        .cart-total {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--secondary-color);
+            color: var(--primary-color);
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .checkout-btn:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .checkout-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        /* Order Form */
+        .order-form {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .order-form.hidden {
+            display: none;
+        }
+        
+        .order-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--gray-color);
+            border-radius: 4px;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+        
+        .confirm-order-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .confirm-order-btn:hover {
+            background: var(--accent-color);
+        }
+        
+        /* Messages */
+        .message {
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 40px;
+            margin-top: 60px;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        .footer-tagline {
+            color: #aaa;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .hero-content h1 {
+                font-size: 36px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .auth-buttons button {
+                margin: 5px;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero-content h1 {
+                font-size: 28px;
+            }
+            
+            .hero-content p {
+                font-size: 16px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .furniture-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <div class="logo">ONLY<span>FURNITURE</span></div>
+            <div class="tagline">Эксклюзивная мебель для вашего дома</div>
+        </div>
+        <div class="auth-buttons">
+            <button id="showLoginBtnHeader">Войти</button>
+            <button id="showRegisterBtnHeader">Регистрация</button>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Мебель, которая говорит о вас</h1>
+            <p>Эксклюзивные дизайнерские решения для создания идеального пространства. ONLY — это синоним качества, стиля и комфорта.</p>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Left Side: Catalog -->
+        <main class="catalog">
+            <h2 class="section-title">Коллекция ONLY</h2>
+            
+            <!-- Furniture items will be inserted here -->
+            <div class="furniture-grid" id="furnitureGrid"></div>
+        </main>
+        
+        <!-- Right Side: Sidebar -->
+        <aside class="sidebar">
+            <!-- Auth Section -->
+            <section class="auth-section" id="authSection">
+                <h3 class="section-title">Вход / Регистрация</h3>
+                
+                <!-- Login Form -->
+                <div id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="ваш@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Пароль</label>
+                        <input type="password" id="loginPassword" placeholder="Ваш пароль">
+                    </div>
+                    <div class="auth-buttons-container">
+                        <button class="auth-btn login-btn" id="loginBtn">Войти</button>
+                    </div>
+                    <div class="switch-auth">
+                        Нет аккаунта? <span id="showRegisterLink">Зарегистрироваться</span>
+                    </div>
+                </div>
+                
+                <!-- Register Form -->
+                <div id="registerForm" class="hidden">
+                    <div class="form-group">
+                        <label for="regName">Имя</label>
+                        <input type="text" id="regName" placeholder="Ваше имя">
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" placeholder="ваш@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Пароль</label>
+                        <input type="password" id="regPassword" placeholder="Придумайте пароль">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPhone">Телефон</label>
+                        <input type="tel" id="regPhone" placeholder="+7 (XXX) XXX-XX-XX">
+                    </div>
+                    <div class="form-group">
+                        <label for="regAddress">Адрес</label>
+                        <input type="text" id="regAddress" placeholder="Город, улица, дом">
+                    </div>
+                    <div class="auth-buttons-container">
+                        <button class="auth-btn register-btn" id="registerBtn">Зарегистрироваться</button>
+                    </div>
+                    <div class="switch-auth">
+                        Уже есть аккаунт? <span id="showLoginLink">Войти</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- User Info -->
+            <section class="user-info hidden" id="userInfoSection">
+                <h3>Ваш профиль</h3>
+                <div class="user-details" id="userDetails"></div>
+                <button class="logout-btn" id="logoutBtn">Выйти</button>
+            </section>
+            
+            <!-- Cart -->
+            <section class="cart" id="cartSection">
+                <h3 class="section-title">Корзина</h3>
+                <div class="cart-items" id="cartItems">
+                    <p>Корзина пуста</p>
+                </div>
+                <div class="cart-total" id="cartTotal"></div>
+                <button class="checkout-btn" id="checkoutBtn" disabled>Оформить заказ</button>
+            </section>
+            
+            <!-- Order Form -->
+            <section class="order-form hidden" id="orderForm">
+                <h3 class="section-title">Оформление заказа</h3>
+                <div class="form-group">
+                    <label for="orderAddress">Адрес доставки</label>
+                    <input type="text" id="orderAddress" placeholder="Адрес доставки">
+                </div>
+                <div class="form-group">
+                    <label for="orderComment">Комментарий к заказу</label>
+                    <textarea id="orderComment" placeholder="Особые пожелания, время доставки и т.д."></textarea>
+                </div>
+                <button class="confirm-order-btn" id="confirmOrderBtn">Подтвердить заказ</button>
+            </section>
+            
+            <!-- Messages -->
+            <div id="messageContainer"></div>
+        </aside>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">ONLY<span>FURNITURE</span></div>
+        <p class="footer-tagline">Создаём эксклюзивные интерьеры с 2015 года. Каждая деталь — это произведение искусства, созданное для вашего комфорта.</p>
+        <div class="footer-info">
+            <div>Телефон: +7 (495) 765-ONLY</div>
+            <div>Email: info@only-furniture.ru</div>
+            <div>Адрес: Москва, ул. Дизайнерская, 15</div>
+        </div>
+        <p style="margin-top: 30px; color: #888; font-size: 14px;">© 2024 ONLY Furniture. Все права защищены.</p>
+    </footer>
+
+    <script>
+        // Данные мебели с реальными изображениями
+        const furnitureData = [
+            { 
+                id: 1, 
+                name: "Диван 'Милан'", 
+                category: "Гостиная", 
+                price: 125990, 
+                image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Эксклюзивный диван из натуральной кожи с ручной отделкой"
+            },
+            { 
+                id: 2, 
+                name: "Кровать 'Афина'", 
+                category: "Спальня", 
+                price: 189990, 
+                image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&auto=format&fit=crop&w-800&q=80",
+                description: "Царская кровать из массива дуба с резными элементами"
+            },
+            { 
+                id: 3, 
+                name: "Обеденный стол 'Флоренция'", 
+                category: "Столовая", 
+                price: 89990, 
+                image: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Раздвижной стол из мрамора и натурального дерева"
+            },
+            { 
+                id: 4, 
+                name: "Шкаф 'Венеция'", 
+                category: "Прихожая", 
+                price: 145990, 
+                image: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Трёхдверный шкаф-купе с зеркальными вставками"
+            },
+            { 
+                id: 5, 
+                name: "Стул 'Барселона'", 
+                category: "Столовая", 
+                price: 25990, 
+                image: "https://images.unsplash.com/photo-1517705008128-361805f42e86?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Дизайнерский стул с кожаной обивкой и стальным каркасом"
+            },
+            { 
+                id: 6, 
+                name: "Комод 'Париж'", 
+                category: "Спальня", 
+                price: 75990, 
+                image: "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Антикварный комод с бронзовой фурнитурой"
+            },
+            { 
+                id: 7, 
+                name: "Кресло 'Лондон'", 
+                category: "Гостиная", 
+                price: 68990, 
+                image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Кожаное кресло с регулируемой спинкой"
+            },
+            { 
+                id: 8, 
+                name: "Тумба 'Осло'", 
+                category: "Прихожая", 
+                price: 42990, 
+                image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+                description: "Мраморная тумба с золотыми деталями"
+            }
+        ];
+
+        // Ключи для localStorage
+        const USERS_KEY = 'only_furniture_users';
+        const ORDERS_KEY = 'only_furniture_orders';
+        const CURRENT_USER_KEY = 'only_furniture_current_user';
+        const CART_KEY = 'only_furniture_cart';
+
+        // Инициализация хранилища
+        function initStorage() {
+            if (!localStorage.getItem(USERS_KEY)) {
+                localStorage.setItem(USERS_KEY, JSON.stringify([]));
+            }
+            if (!localStorage.getItem(ORDERS_KEY)) {
+                localStorage.setItem(ORDERS_KEY, JSON.stringify([]));
+            }
+            if (!localStorage.getItem(CART_KEY)) {
+                localStorage.setItem(CART_KEY, JSON.stringify([]));
+            }
+        }
+
+        // Получение текущего пользователя
+        function getCurrentUser() {
+            const userJson = localStorage.getItem(CURRENT_USER_KEY);
+            return userJson ? JSON.parse(userJson) : null;
+        }
+
+        // Установка текущего пользователя
+        function setCurrentUser(user) {
+            if (user) {
+                localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
+            } else {
+                localStorage.removeItem(CURRENT_USER_KEY);
+            }
+        }
+
+        // Получение корзины
+        function getCart() {
+            const cartJson = localStorage.getItem(CART_KEY);
+            return cartJson ? JSON.parse(cartJson) : [];
+        }
+
+        // Сохранение корзины
+        function saveCart(cart) {
+            localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        }
+
+        // Добавление заказа
+        function addOrder(order) {
+            const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+            order.id = Date.now();
+            order.date = new Date().toLocaleString('ru-RU');
+            order.status = 'новый';
+            orders.push(order);
+            localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+            return order;
+        }
+
+        // Получение пользователей
+        function getUsers() {
+            return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+        }
+
+        // Сохранение пользователей
+        function saveUsers(users) {
+            localStorage.setItem(USERS_KEY, JSON.stringify(users));
+        }
+
+        // DOM элементы
+        const authSection = document.getElementById('authSection');
+        const userInfoSection = document.getElementById('userInfoSection');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const furnitureGrid = document.getElementById('furnitureGrid');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const orderForm = document.getElementById('orderForm');
+        const messageContainer = document.getElementById('messageContainer');
+        const userDetails = document.getElementById('userDetails');
+        const cartSection = document.getElementById('cartSection');
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            initStorage();
+            renderFurniture();
+            
+            const currentUser = getCurrentUser();
+            if (currentUser) {
+                showUserInterface(currentUser);
+            }
+            
+            updateCartDisplay();
+            
+            // Обработчики событий
+            setupEventListeners();
+        });
+
+        // Настройка обработчиков событий
+        function setupEventListeners() {
+            // Кнопки в header
+            document.getElementById('showLoginBtnHeader').addEventListener('click', () => {
+                showLoginForm();
+                authSection.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            document.getElementById('showRegisterBtnHeader').addEventListener('click', () => {
+                showRegisterForm();
+                authSection.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Переключение между формами
+            document.getElementById('showRegisterLink').addEventListener('click', showRegisterForm);
+            document.getElementById('showLoginLink').addEventListener('click', showLoginForm);
+            
+            // Кнопки форм
+            document.getElementById('loginBtn').addEventListener('click', login);
+            document.getElementById('registerBtn').addEventListener('click', register);
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+            document.getElementById('checkoutBtn').addEventListener('click', showOrderForm);
+            document.getElementById('confirmOrderBtn').addEventListener('click', confirmOrder);
+        }
+
+        // Показать форму входа
+        function showLoginForm() {
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+        }
+
+        // Показать форму регистрации
+        function showRegisterForm() {
+            loginForm.classList.add('hidden');
+            registerForm.classList.remove('hidden');
+        }
+
+        // Рендер мебели
+        function renderFurniture() {
+            furnitureGrid.innerHTML = '';
+            
+            furnitureData.forEach(item => {
+                const furnitureItem = document.createElement('div');
+                furnitureItem.className = 'furniture-item';
+                furnitureItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="furniture-img">
+                    <div class="furniture-info">
+                        <span class="category">${item.category}</span>
+                        <h3>${item.name}</h3>
+                        <p class="description">${item.description}</p>
+                        <div class="price">${item.price.toLocaleString()} ₽</div>
+                        <button class="add-to-cart" onclick="addToCart(${item.id})">Добавить в корзину</button>
+                    </div>
+                `;
+                furnitureGrid.appendChild(furnitureItem);
+            });
+        }
+
+        // Добавление в корзину
+        window.addToCart = function(furnitureId) {
+            const user = getCurrentUser();
+            if (!user) {
+                showMessage('Для добавления товаров в корзину необходимо войти в систему', 'error');
+                return;
+            }
+            
+            const furniture = furnitureData.find(item => item.id === furnitureId);
+            if (!furniture) return;
+            
+            let cart = getCart();
+            const existingItem = cart.find(item => item.id === furnitureId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...furniture,
+                    quantity: 1
+                });
+            }
+            
+            saveCart(cart);
+            updateCartDisplay();
+            showMessage(`${furniture.name} добавлен в корзину`, 'success');
+        };
+
+        // Обновление отображения корзины
+        function updateCartDisplay() {
+            const cart = getCart();
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p>Корзина пуста</p>';
+                cartTotal.innerHTML = '';
+                checkoutBtn.disabled = true;
+                return;
+            }
+            
+            let total = 0;
+            cartItems.innerHTML = '';
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">${item.price.toLocaleString()} ₽</div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            <button class="remove-item" onclick="removeFromCart(${item.id})">×</button>
+                        </div>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            cartTotal.innerHTML = `<div>Итого: <strong>${total.toLocaleString()} ₽</strong></div>`;
+            checkoutBtn.disabled = false;
+        }
+
+        // Обновление количества товара
+        window.updateQuantity = function(furnitureId, change) {
+            let cart = getCart();
+            const itemIndex = cart.findIndex(item => item.id === furnitureId);
+            
+            if (itemIndex !== -1) {
+                cart[itemIndex].quantity += change;
+                
+                if (cart[itemIndex].quantity <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+                
+                saveCart(cart);
+                updateCartDisplay();
+            }
+        };
+
+        // Удаление из корзины
+        window.removeFromCart = function(furnitureId) {
+            let cart = getCart();
+            cart = cart.filter(item => item.id !== furnitureId);
+            saveCart(cart);
+            updateCartDisplay();
+        };
+
+        // Показать интерфейс пользователя
+        function showUserInterface(user) {
+            authSection.classList.add('hidden');
+            userInfoSection.classList.remove('hidden');
+            
+            userDetails.innerHTML = `
+                <p><strong>Имя:</strong> ${user.name}</p>
+                <p><strong>Email:</strong> ${user.email}</p>
+                <p><strong>Телефон:</strong> ${user.phone || 'Не указан'}</p>
+                <p><strong>Адрес:</strong> ${user.address || 'Не указан'}</p>
+            `;
+            
+            // Обновить header
+            document.querySelector('.auth-buttons').innerHTML = `<button>${user.name}</button>`;
+        }
+
+        // Показать сообщение
+        function showMessage(text, type = 'success') {
+            messageContainer.innerHTML = '';
+            
+            const message = document.createElement('div');
+            message.className = `message ${type}-message`;
+            message.textContent = text;
+            messageContainer.appendChild(message);
+            
+            setTimeout(() => {
+                message.remove();
+            }, 5000);
+        }
+
+        // Вход
+        function login() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            
+            if (!email || !password) {
+                showMessage('Введите email и пароль', 'error');
+                return;
+            }
+            
+            const users = getUsers();
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                setCurrentUser(user);
+                showUserInterface(user);
+                showMessage(`Добро пожаловать, ${user.name}!`, 'success');
+                
+                // Очистка формы
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
+                
+                updateCartDisplay();
+            } else {
+                showMessage('Неверный email или пароль', 'error');
+            }
+        }
+
+        // Регистрация
+        function register() {
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const address = document.getElementById('regAddress').value.trim();
+            
+            if (!name || !email || !password) {
+                showMessage('Заполните обязательные поля: имя, email и пароль', 'error');
+                return;
+            }
+            
+            const users = getUsers();
+            
+            if (users.find(u => u.email === email)) {
+                showMessage('Пользователь с таким email уже существует', 'error');
+                return;
+            }
+            
+            const newUser = { 
+                id: Date.now(), 
+                name, 
+                email, 
+                password, 
+                phone, 
+                address 
+            };
+            
+            users.push(newUser);
+            saveUsers(users);
+            
+            setCurrentUser(newUser);
+            showUserInterface(newUser);
+            showMessage('Регистрация прошла успешно!', 'success');
+            
+            // Очистка формы
+            document.getElementById('regName').value = '';
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regPassword').value = '';
+            document.getElementById('regPhone').value = '';
+            document.getElementById('regAddress').value = '';
+            
+            updateCartDisplay();
+        }
+
+        // Выход
+        function logout() {
+            setCurrentUser(null);
+            authSection.classList.remove('hidden');
+            userInfoSection.classList.add('hidden');
+            orderForm.classList.add('hidden');
+            
+            // Восстановить header
+            document.querySelector('.auth-buttons').innerHTML = `
+                <button id="showLoginBtnHeader">Войти</button>
+                <button id="showRegisterBtnHeader">Регистрация</button>
+            `;
+            
+            // Перепривязать обработчики
+            document.getElementById('showLoginBtnHeader').addEventListener('click', () => {
+                showLoginForm();
+                authSection.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            document.getElementById('showRegisterBtnHeader').addEventListener('click', () => {
+                showRegisterForm();
+                authSection.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Очистить корзину
+            saveCart([]);
+            updateCartDisplay();
+            
+            showMessage('Вы вышли из системы', 'success');
+        }
+
+        // Показать форму заказа
+        function showOrderForm() {
+            orderForm.classList.remove('hidden');
+            checkoutBtn.disabled = true;
+            
+            const user = getCurrentUser();
+            if (user && user.address) {
+                document.getElementById('orderAddress').value = user.address;
+            }
+        }
+
+        // Подтверждение заказа
+        function confirmOrder() {
+            const user = getCurrentUser();
+            const cart = getCart();
+            
+            if (!user || cart.length === 0) {
+                showMessage('Ошибка: нет пользователя или корзина пуста', 'error');
+                return;
+            }
+            
+            const address = document.getElementById('orderAddress').value.trim();
+            const comment = document.getElementById('orderComment').value.trim();
+            
+            if (!address) {
+                showMessage('Введите адрес доставки', 'error');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            const order = {
+                userId: user.id,
+                userName: user.name,
+                userEmail: user.email,
+                userPhone: user.phone,
+                address: address,
+                comment: comment,
+                items: cart.map(item => ({
+                    id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    quantity: item.quantity
+                })),
+                total: total,
+                status: 'новый'
+            };
+            
+            // Сохраняем заказ
+            addOrder(order);
+            
+            // Очищаем корзину
+            saveCart([]);
+            updateCartDisplay();
+            
+            // Скрываем форму
+            orderForm.classList.add('hidden');
+            
+            // Показываем сообщение об успехе
+            showMessage(`Заказ #${order.id} успешно оформлен! Наш менеджер свяжется с вами в ближайшее время.`, 'success');
+            
+            // Очищаем поля формы
+            document.getElementById('orderAddress').value = '';
+            document.getElementById('orderComment').value = '';
+            
+            // Обновляем кнопку оформления заказа
+            checkoutBtn.disabled = true;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONLY - Админ панель</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        :root {
+            --admin-primary: #1a1a1a;
+            --admin-secondary: #c19a6b;
+            --admin-accent: #8b4513;
+            --admin-light: #f8f8f8;
+            --admin-dark: #2c3e50;
+            --admin-success: #27ae60;
+            --admin-warning: #f39c12;
+            --admin-danger: #e74c3c;
+            --admin-info: #3498db;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .admin-header {
+            background-color: var(--admin-primary);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .admin-logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--admin-secondary);
+        }
+        
+        .admin-logo span {
+            color: white;
+        }
+        
+        .admin-nav {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .admin-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        .admin-nav a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .admin-nav a.active {
+            background: var(--admin-secondary);
+            color: var(--admin-primary);
+        }
+        
+        /* Container */
+        .admin-container {
+            padding: 30px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--admin-secondary);
+        }
+        
+        .stat-card h3 {
+            color: #666;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--admin-primary);
+            margin-bottom: 10px;
+        }
+        
+        .stat-change {
+            font-size: 14px;
+            color: var(--admin-success);
+        }
+        
+        .stat-change.negative {
+            color: var(--admin-danger);
+        }
+        
+        /* Filters */
+        .filters {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .filters h2 {
+            margin-bottom: 20px;
+            color: var(--admin-primary);
+            font-size: 22px;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-item {
+            display: flex;
+            flex-direction: column;
+            min-width: 200px;
+        }
+        
+        .filter-item label {
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--admin-dark);
+        }
+        
+        .filter-item select,
+        .filter-item input {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .filter-item select:focus,
+        .filter-item input:focus {
+            outline: none;
+            border-color: var(--admin-secondary);
+        }
+        
+        .filter-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--admin-primary);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: var(--admin-secondary);
+            color: var(--admin-primary);
+        }
+        
+        .btn-success {
+            background: var(--admin-success);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--admin-danger);
+            color: white;
+        }
+        
+        .btn-info {
+            background: var(--admin-info);
+            color: white;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        /* Orders Table */
+        .orders-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .section-header h2 {
+            color: var(--admin-primary);
+            font-size: 24px;
+        }
+        
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        
+        .orders-table thead {
+            background: var(--admin-primary);
+            color: white;
+        }
+        
+        .orders-table th {
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+        }
+        
+        .orders-table tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: background 0.3s;
+        }
+        
+        .orders-table tbody tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .orders-table td {
+            padding: 18px 15px;
+            vertical-align: top;
+        }
+        
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .status-new {
+            background: rgba(52, 152, 219, 0.2);
+            color: var(--admin-info);
+        }
+        
+        .status-processing {
+            background: rgba(243, 156, 18, 0.2);
+            color: var(--admin-warning);
+        }
+        
+        .status-shipped {
+            background: rgba(155, 89, 182, 0.2);
+            color: #9b59b6;
+        }
+        
+        .status-delivered {
+            background: rgba(46, 204, 113, 0.2);
+            color: var(--admin-success);
+        }
+        
+        .status-cancelled {
+            background: rgba(231, 76, 60, 0.2);
+            color: var(--admin-danger);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+        
+        .action-btn-view {
+            background: var(--admin-info);
+            color: white;
+        }
+        
+        .action-btn-edit {
+            background: var(--admin-warning);
+            color: white;
+        }
+        
+        .action-btn-delete {
+            background: var(--admin-danger);
+            color: white;
+        }
+        
+        .action-btn:hover {
+            opacity: 0.8;
+        }
+        
+        /* Order Details Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background: white;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(-20px);
+            transition: transform 0.3s;
+        }
+        
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            color: var(--admin-primary);
+            font-size: 24px;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+        
+        .modal-close:hover {
+            background: #f0f0f0;
+        }
+        
+        .modal-content {
+            padding: 25px;
+        }
+        
+        .order-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .order-detail-group {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .order-detail-group h3 {
+            color: var(--admin-primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .order-detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .order-detail-label {
+            font-weight: bold;
+            color: #666;
+        }
+        
+        .order-detail-value {
+            color: var(--admin-primary);
+        }
+        
+        .order-items-list {
+            margin-top: 20px;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            z-index: 1001;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .notification.success {
+            background: var(--admin-success);
+        }
+        
+        .notification.error {
+            background: var(--admin-danger);
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        
+        .empty-state h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--admin-primary);
+        }
+        
+        .empty-state p {
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .orders-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-item {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .admin-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .admin-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .admin-container {
+                padding: 20px;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .modal-content {
+                padding: 15px;
+            }
+            
+            .order-details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="admin-logo">ONLY<span>ADMIN</span></div>
+        <nav class="admin-nav">
+            <a href="#" class="active" id="navOrders">Заказы</a>
+            <a href="#" id="navStatistics">Статистика</a>
+            <a href="#" id="navSettings">Настройки</a>
+        </nav>
+    </header>
+    
+    <!-- Main Container -->
+    <div class="admin-container">
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Всего заказов</h3>
+                <div class="stat-value" id="totalOrders">0</div>
+                <div class="stat-change" id="ordersChange">+0% за месяц</div>
+            </div>
+            <div class="stat-card">
+                <h3>Выручка</h3>
+                <div class="stat-value" id="totalRevenue">0 ₽</div>
+                <div class="stat-change" id="revenueChange">+0% за месяц</div>
+            </div>
+            <div class="stat-card">
+                <h3>Новые заказы</h3>
+                <div class="stat-value" id="newOrders">0</div>
+                <div class="stat-change" id="newOrdersChange">+0% за неделю</div>
+            </div>
+            <div class="stat-card">
+                <h3>Средний чек</h3>
+                <div class="stat-value" id="avgOrder">0 ₽</div>
+                <div class="stat-change" id="avgOrderChange">+0% за месяц</div>
+            </div>
+        </div>
+        
+        <!-- Filters -->
+        <div class="filters">
+            <h2>Фильтры заказов</h2>
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label for="filterStatus">Статус</label>
+                    <select id="filterStatus">
+                        <option value="all">Все статусы</option>
+                        <option value="new">Новые</option>
+                        <option value="processing">В обработке</option>
+                        <option value="shipped">Отправленные</option>
+                        <option value="delivered">Доставленные</option>
+                        <option value="cancelled">Отмененные</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label for="filterDate">Дата</label>
+                    <input type="date" id="filterDate">
+                </div>
+                <div class="filter-item">
+                    <label for="filterSearch">Поиск</label>
+                    <input type="text" id="filterSearch" placeholder="ID, имя, email...">
+                </div>
+            </div>
+            <div class="filter-actions">
+                <button class="btn btn-primary" id="applyFilters">
+                    <span>🔍</span> Применить фильтры
+                </button>
+                <button class="btn btn-secondary" id="resetFilters">
+                    <span>🔄</span> Сбросить фильтры
+                </button>
+                <button class="btn btn-success" id="refreshData">
+                    <span>📊</span> Обновить данные
+                </button>
+            </div>
+        </div>
+        
+        <!-- Orders Table -->
+        <div class="orders-section">
+            <div class="section-header">
+                <h2>Список заказов</h2>
+                <div class="filter-actions">
+                    <button class="btn btn-danger" id="deleteSelected">
+                        <span>🗑️</span> Удалить выбранные
+                    </button>
+                    <button class="btn btn-info" id="exportOrders">
+                        <span>📤</span> Экспорт в Excel
+                    </button>
+                </div>
+            </div>
+            
+            <div class="orders-table-container">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAll"></th>
+                            <th>ID</th>
+                            <th>Клиент</th>
+                            <th>Дата</th>
+                            <th>Сумма</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <!-- Orders will be inserted here -->
+                        <tr id="noOrdersRow">
+                            <td colspan="7">
+                                <div class="empty-state">
+                                    <h3>Заказов пока нет</h3>
+                                    <p>Как только клиенты начнут оформлять заказы на сайте, они появятся здесь.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Order Details Modal -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Детали заказа <span id="modalOrderId"></span></h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-content">
+                <div class="order-details-grid">
+                    <div class="order-detail-group">
+                        <h3>Информация о клиенте</h3>
+                        <div class="order-detail-item">
+                            <span class="order-detail-label">Имя:</span>
+                            <span class="order-detail-value" id="modalClientName"></span>
+                        </div>
+                        <div class="order-detail-item">
+                            <span class="order-detail-label">Email:</span>
+                            <span class="order-detail-value" id="modalClientEmail"></span>
+                        </div>
+                        <div class="order-detail-item">
+                            <span class="order-detail-label">Телефон:</span>
+                            <span class="order-detail-value" id="modalClientPhone"></span>
+                        </div>
+                        <div class="order-detail-item">
+                            <span class="order-detail-label">Адрес:</span>
+                            <span class="order-detail-value" id="modalClientAddress"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="order-detail-group">
+                        <h3>Информация о заказе</h3>
+                        <div class="order-detail-item">
+                            <span class="order-detail-label">Дата:</span>
+                            <span class="order-detail-value" id="modalOrderDate"></span>
+                        </div>
+                        <div class="order-detail-item">
+                            <span class="order-detail-label">Статус:</span>
+                            <span class="order-detail-value">
+                                <select id="modalOrderStatus">
+                                    <option value="new">Новый</option>
+                                    <option value="processing">В обработке</option>
+                                    <option value="shipped">Отправленный</option>
+                                    <option value="delivered">Доставленный</option>
+                                    <option value="cancelled">Отмененный</option>
+                                </select>
+                            </span>
+                        </div>
+                        <div class="order-detail-item">
+                            <span class="order-detail-label">Комментарий:</span>
+                            <span class="order-detail-value" id="modalOrderComment"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-items-list">
+                    <h3>Состав заказа</h3>
+                    <div id="modalOrderItems">
+                        <!-- Order items will be inserted here -->
+                    </div>
+                    <div class="order-item">
+                        <span>ИТОГО:</span>
+                        <span id="modalOrderTotal"></span>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn btn-success" id="saveOrderChanges">
+                        <span>💾</span> Сохранить изменения
+                    </button>
+                    <button class="btn btn-danger" id="deleteOrderBtn">
+                        <span>🗑️</span> Удалить заказ
+                    </button>
+                    <button class="btn btn-secondary" id="closeModalBtn">
+                        <span>✖️</span> Закрыть
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Ключ для localStorage
+        const ORDERS_KEY = 'only_furniture_orders';
+        let currentOrders = [];
+        let selectedOrders = new Set();
+        let currentOrderId = null;
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrders();
+            updateStats();
+            renderOrdersTable();
+            setupEventListeners();
+            
+            // Автообновление каждые 10 секунд
+            setInterval(() => {
+                loadOrders();
+                updateStats();
+                renderOrdersTable();
+            }, 10000);
+        });
+
+        // Загрузка заказов
+        function loadOrders() {
+            const ordersJson = localStorage.getItem(ORDERS_KEY);
+            currentOrders = ordersJson ? JSON.parse(ordersJson) : [];
+        }
+
+        // Сохранение заказов
+        function saveOrders() {
+            localStorage.setItem(ORDERS_KEY, JSON.stringify(currentOrders));
+        }
+
+        // Обновление статистики
+        function updateStats() {
+            const orders = currentOrders;
+            const now = new Date();
+            const lastMonth = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
+            const lastWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 7);
+            
+            // Всего заказов
+            const totalOrders = orders.length;
+            document.getElementById('totalOrders').textContent = totalOrders;
+            
+            // Выручка
+            const totalRevenue = orders.reduce((sum, order) => sum + order.total, 0);
+            document.getElementById('totalRevenue').textContent = totalRevenue.toLocaleString() + ' ₽';
+            
+            // Новые заказы (за последние 3 дня)
+            const threeDaysAgo = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 3);
+            const newOrders = orders.filter(order => {
+                const orderDate = new Date(order.date);
+                return orderDate >= threeDaysAgo && order.status === 'новый';
+            }).length;
+            document.getElementById('newOrders').textContent = newOrders;
+            
+            // Средний чек
+            const avgOrder = totalOrders > 0 ? Math.round(totalRevenue / totalOrders) : 0;
+            document.getElementById('avgOrder').textContent = avgOrder.toLocaleString() + ' ₽';
+            
+            // Процентные изменения (демо значения)
+            document.getElementById('ordersChange').textContent = '+12% за месяц';
+            document.getElementById('revenueChange').textContent = '+18% за месяц';
+            document.getElementById('newOrdersChange').textContent = '+8% за неделю';
+            document.getElementById('avgOrderChange').textContent = '+5% за месяц';
+        }
+
+        // Рендер таблицы заказов
+        function renderOrdersTable(filteredOrders = null) {
+            const orders = filteredOrders || currentOrders;
+            const tableBody = document.getElementById('ordersTableBody');
+            const noOrdersRow = document.getElementById('noOrdersRow');
+            
+            if (orders.length === 0) {
+                tableBody.innerHTML = '';
+                tableBody.appendChild(noOrdersRow);
+                return;
+            }
+            
+            tableBody.innerHTML = '';
+            
+            orders.forEach(order => {
+                const row = document.createElement('tr');
+                row.dataset.orderId = order.id;
+                
+                // Определение класса статуса
+                let statusClass = 'status-new';
+                let statusText = 'Новый';
+                
+                if (order.status === 'processing') {
+                    statusClass = 'status-processing';
+                    statusText = 'В обработке';
+                } else if (order.status === 'shipped') {
+                    statusClass = 'status-shipped';
+                    statusText = 'Отправленный';
+                } else if (order.status === 'delivered') {
+                    statusClass = 'status-delivered';
+                    statusText = 'Доставленный';
+                } else if (order.status === 'cancelled') {
+                    statusClass = 'status-cancelled';
+                    statusText = 'Отмененный';
+                }
+                
+                row.innerHTML = `
+                    <td><input type="checkbox" class="order-checkbox" data-order-id="${order.id}"></td>
+                    <td><strong>#${order.id}</strong></td>
+                    <td>
+                        <div><strong>${order.userName}</strong></div>
+                        <div style="font-size: 12px; color: #666;">${order.userEmail}</div>
+                    </td>
+                    <td>${order.date}</td>
+                    <td><strong>${order.total.toLocaleString()} ₽</strong></td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn action-btn-view" data-order-id="${order.id}">
+                                👁️ Просмотр
+                            </button>
+                            <button class="action-btn action-btn-edit" data-order-id="${order.id}">
+                                ✏️ Изменить статус
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            // Добавляем обработчики для чекбоксов и кнопок
+            addRowEventListeners();
+        }
+
+        // Добавление обработчиков событий для строк таблицы
+        function addRowEventListeners() {
+            // Чекбоксы
+            document.querySelectorAll('.order-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const orderId = this.dataset.orderId;
+                    if (this.checked) {
+                        selectedOrders.add(orderId);
+                    } else {
+                        selectedOrders.delete(orderId);
+                    }
+                    
+                    // Обновляем главный чекбокс
+                    updateSelectAllCheckbox();
+                });
+            });
+            
+            // Кнопки просмотра
+            document.querySelectorAll('.action-btn-view').forEach(button => {
+                button.addEventListener('click', function() {
+                    const orderId = this.dataset.orderId;
+                    showOrderDetails(orderId);
+                });
+            });
+            
+            // Кнопки изменения статуса
+            document.querySelectorAll('.action-btn-edit').forEach(button => {
+                button.addEventListener('click', function() {
+                    const orderId = this.dataset.orderId;
+                    showOrderDetails(orderId);
+                });
+            });
+        }
+
+        // Обновление главного чекбокса
+        function updateSelectAllCheckbox() {
+            const selectAllCheckbox = document.getElementById('selectAll');
+            const allCheckboxes = document.querySelectorAll('.order-checkbox');
+            
+            if (allCheckboxes.length === 0) {
+                selectAllCheckbox.checked = false;
+                selectAllCheckbox.indeterminate = false;
+                return;
+            }
+            
+            const checkedCount = selectedOrders.size;
+            const totalCount = allCheckboxes.length;
+            
+            if (checkedCount === 0) {
+                selectAllCheckbox.checked = false;
+                selectAllCheckbox.indeterminate = false;
+            } else if (checkedCount === totalCount) {
+                selectAllCheckbox.checked = true;
+                selectAllCheckbox.indeterminate = false;
+            } else {
+                selectAllCheckbox.checked = false;
+                selectAllCheckbox.indeterminate = true;
+            }
+        }
+
+        // Показать детали заказа
+        function showOrderDetails(orderId) {
+            currentOrderId = orderId;
+            const order = currentOrders.find(o => o.id == orderId);
+            
+            if (!order) {
+                showNotification('Заказ не найден', 'error');
+                return;
+            }
+            
+            // Заполняем модальное окно
+            document.getElementById('modalOrderId').textContent = '#' + order.id;
+            document.getElementById('modalClientName').textContent = order.userName;
+            document.getElementById('modalClientEmail').textContent = order.userEmail;
+            document.getElementById('modalClientPhone').textContent = order.userPhone || 'Не указан';
+            document.getElementById('modalClientAddress').textContent = order.address;
+            document.getElementById('modalOrderDate').textContent = order.date;
+            document.getElementById('modalOrderStatus').value = order.status;
+            document.getElementById('modalOrderComment').textContent = order.comment || 'Нет комментария';
+            document.getElementById('modalOrderTotal').textContent = order.total.toLocaleString() + ' ₽';
+            
+            // Заполняем товары
+            const orderItemsContainer = document.getElementById('modalOrderItems');
+            orderItemsContainer.innerHTML = '';
+            
+            order.items.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'order-item';
+                itemElement.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong>
+                        <div style="font-size: 14px; color: #666;">${item.quantity} × ${item.price.toLocaleString()} ₽</div>
+                    </div>
+                    <div>${(item.price * item.quantity).toLocaleString()} ₽</div>
+                `;
+                orderItemsContainer.appendChild(itemElement);
+            });
+            
+            // Показываем модальное окно
+            document.getElementById('orderModal').classList.add('active');
+        }
+
+        // Настройка обработчиков событий
+        function setupEventListeners() {
+            // Главный чекбокс
+            document.getElementById('selectAll').addEventListener('change', function() {
+                const isChecked = this.checked;
+                selectedOrders.clear();
+                
+                document.querySelectorAll('.order-checkbox').forEach(checkbox => {
+                    checkbox.checked = isChecked;
+                    if (isChecked) {
+                        selectedOrders.add(checkbox.dataset.orderId);
+                    }
+                });
+            });
+            
+            // Кнопки фильтров
+            document.getElementById('applyFilters').addEventListener('click', applyFilters);
+            document.getElementById('resetFilters').addEventListener('click', resetFilters);
+            document.getElementById('refreshData').addEventListener('click', refreshData);
+            
+            // Кнопки действий
+            document.getElementById('deleteSelected').addEventListener('click', deleteSelectedOrders);
+            document.getElementById('exportOrders').addEventListener('click', exportOrders);
+            
+            // Модальное окно
+            document.getElementById('closeModal').addEventListener('click', closeModal);
+            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            document.getElementById('saveOrderChanges').addEventListener('click', saveOrderChanges);
+            document.getElementById('deleteOrderBtn').addEventListener('click', deleteCurrentOrder);
+            
+            // Навигация
+            document.querySelectorAll('.admin-nav a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelectorAll('.admin-nav a').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Здесь можно добавить переключение между разделами
+                    if (this.id === 'navOrders') {
+                        showNotification('Переход в раздел "Заказы"');
+                    } else if (this.id === 'navStatistics') {
+                        showNotification('Переход в раздел "Статистика"');
+                    } else if (this.id === 'navSettings') {
+                        showNotification('Переход в раздел "Настройки"');
+                    }
+                });
+            });
+        }
+
+        // Применение фильтров
+        function applyFilters() {
+            const statusFilter = document.getElementById('filterStatus').value;
+            const dateFilter = document.getElementById('filterDate').value;
+            const searchFilter = document.getElementById('filterSearch').value.toLowerCase();
+            
+            let filteredOrders = currentOrders;
+            
+            // Фильтр по статусу
+            if (statusFilter !== 'all') {
+                filteredOrders = filteredOrders.filter(order => order.status === statusFilter);
+            }
+            
+            // Фильтр по дате
+            if (dateFilter) {
+                filteredOrders = filteredOrders.filter(order => {
+                    const orderDate = new Date(order.date).toISOString().split('T')[0];
+                    return orderDate === dateFilter;
+                });
+            }
+            
+            // Фильтр по поиску
+            if (searchFilter) {
+                filteredOrders = filteredOrders.filter(order => 
+                    order.id.toString().includes(searchFilter) ||
+                    order.userName.toLowerCase().includes(searchFilter) ||
+                    order.userEmail.toLowerCase().includes(searchFilter) ||
+                    order.address.toLowerCase().includes(searchFilter)
+                );
+            }
+            
+            renderOrdersTable(filteredOrders);
+            showNotification(`Найдено ${filteredOrders.length} заказов`, 'success');
+        }
+
+        // Сброс фильтров
+        function resetFilters() {
+            document.getElementById('filterStatus').value = 'all';
+            document.getElementById('filterDate').value = '';
+            document.getElementById('filterSearch').value = '';
+            renderOrdersTable();
+            showNotification('Фильтры сброшены', 'success');
+        }
+
+        // Обновление данных
+        function refreshData() {
+            loadOrders();
+            updateStats();
+            renderOrdersTable();
+            showNotification('Данные обновлены', 'success');
+        }
+
+        // Удаление выбранных заказов
+        function deleteSelectedOrders() {
+            if (selectedOrders.size === 0) {
+                showNotification('Выберите заказы для удаления', 'error');
+                return;
+            }
+            
+            if (!confirm(`Удалить ${selectedOrders.size} выбранных заказов?`)) {
+                return;
+            }
+            
+            const initialCount = currentOrders.length;
+            currentOrders = currentOrders.filter(order => !selectedOrders.has(order.id.toString()));
+            
+            saveOrders();
+            updateStats();
+            renderOrdersTable();
+            selectedOrders.clear();
+            
+            showNotification(`Удалено ${initialCount - currentOrders.length} заказов`, 'success');
+        }
+
+        // Экспорт заказов (демо функция)
+        function exportOrders() {
+            showNotification('Экспорт в Excel запущен (демо функция)', 'success');
+            // В реальном приложении здесь была бы логика экспорта
+        }
+
+        // Закрытие модального окна
+        function closeModal() {
+            document.getElementById('orderModal').classList.remove('active');
+            currentOrderId = null;
+        }
+
+        // Сохранение изменений заказа
+        function saveOrderChanges() {
+            if (!currentOrderId) return;
+            
+            const orderIndex = currentOrders.findIndex(o => o.id == currentOrderId);
+            if (orderIndex === -1) return;
+            
+            const newStatus = document.getElementById('modalOrderStatus').value;
+            currentOrders[orderIndex].status = newStatus;
+            
+            saveOrders();
+            updateStats();
+            renderOrdersTable();
+            closeModal();
+            
+            showNotification('Изменения сохранены', 'success');
+        }
+
+        // Удаление текущего заказа
+        function deleteCurrentOrder() {
+            if (!currentOrderId) return;
+            
+            if (!confirm('Удалить этот заказ?')) {
+                return;
+            }
+            
+            currentOrders = currentOrders.filter(order => order.id != currentOrderId);
+            saveOrders();
+            updateStats();
+            renderOrdersTable();
+            closeModal();
+            
+            showNotification('Заказ удален', 'success');
+        }
+
+        // Показать уведомление
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            
+            setTimeout(() => {
+                notification.textContent = '';
+                notification.className = 'notification';
+            }, 3000);
+        }
+
+        // Добавление демо заказов при первом запуске
+        function addDemoOrders() {
+            if (currentOrders.length === 0) {
+                const demoOrders = [
+                    {
+                        id: 1001,
+                        userId: 1,
+                        userName: "Александр Иванов",
+                        userEmail: "alex@example.com",
+                        userPhone: "+7 (999) 123-45-67",
+                        address: "Москва, ул. Тверская, д. 10, кв. 25",
+                        comment: "Позвонить за час до доставки",
+                        items: [
+                            { id: 1, name: "Диван 'Милан'", price: 125990, quantity: 1 },
+                            { id: 5, name: "Стул 'Барселона'", price: 25990, quantity: 2 }
+                        ],
+                        total: 177970,
+                        status: "new",
+                        date: new Date().toLocaleString('ru-RU')
+                    },
+                    {
+                        id: 1002,
+                        userId: 2,
+                        userName: "Екатерина Смирнова",
+                        userEmail: "ekaterina@example.com",
+                        userPhone: "+7 (999) 987-65-43",
+                        address: "Санкт-Петербург, Невский пр., д. 15",
+                        comment: "",
+                        items: [
+                            { id: 2, name: "Кровать 'Афина'", price: 189990, quantity: 1 },
+                            { id: 6, name: "Комод 'Париж'", price: 75990, quantity: 1 }
+                        ],
+                        total: 265980,
+                        status: "processing",
+                        date: new Date(Date.now() - 86400000).toLocaleString('ru-RU')
+                    },
+                    {
+                        id: 1003,
+                        userId: 3,
+                        userName: "Дмитрий Петров",
+                        userEmail: "dmitry@example.com",
+                        userPhone: "+7 (999) 456-78-90",
+                        address: "Казань, ул. Баумана, д. 5",
+                        comment: "Нужна доставка в субботу",
+                        items: [
+                            { id: 3, name: "Обеденный стол 'Флоренция'", price: 89990, quantity: 1 },
+                            { id: 5, name: "Стул 'Барселона'", price: 25990, quantity: 4 }
+                        ],
+                        total: 193950,
+                        status: "shipped",
+                        date: new Date(Date.now() - 172800000).toLocaleString('ru-RU')
+                    },
+                    {
+                        id: 1004,
+                        userId: 4,
+                        userName: "Ольга Сидорова",
+                        userEmail: "olga@example.com",
+                        userPhone: "+7 (999) 111-22-33",
+                        address: "Екатеринбург, ул. Ленина, д. 20",
+                        comment: "Очень довольны качеством!",
+                        items: [
+                            { id: 4, name: "Шкаф 'Венеция'", price: 145990, quantity: 1 }
+                        ],
+                        total: 145990,
+                        status: "delivered",
+                        date: new Date(Date.now() - 259200000).toLocaleString('ru-RU')
+                    }
+                ];
+                
+                demoOrders.forEach(order => currentOrders.push(order));
+                saveOrders();
+                updateStats();
+                renderOrdersTable();
+            }
+        }
+
+        // Добавляем демо заказы при загрузке
+        setTimeout(addDemoOrders, 1000);
+    </script>
+</body>
+</html>
